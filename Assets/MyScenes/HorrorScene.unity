@@ -87857,6 +87857,7 @@ GameObject:
   - component: {fileID: 728939487}
   - component: {fileID: 728939486}
   - component: {fileID: 728939485}
+  - component: {fileID: 728939488}
   m_Layer: 0
   m_Name: NetworkManager
   m_TagString: Untagged
@@ -87951,6 +87952,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &728939488
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 728939484}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 318e6572368cffc4f9310adc490c02ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DedicatedServerBootstrap
+  port: 7777
+  serverFrameRate: 60
 --- !u!4 &729390298 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 465900, guid: 6a8ddc2ca1fe3f642beafd6fdd154d77, type: 3}
@@ -128995,7 +129010,7 @@ GameObject:
   - component: {fileID: 1078927319}
   - component: {fileID: 1078927318}
   - component: {fileID: 1078927321}
-  - component: {fileID: 1078927317}
+  - component: {fileID: 1078927322}
   m_Layer: 0
   m_Name: LighthouseLight
   m_TagString: Untagged
@@ -129020,18 +129035,6 @@ Transform:
   - {fileID: 1631856243}
   m_Father: {fileID: 503539251}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
---- !u!114 &1078927317
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1078927315}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3508cd1cc3603864c83b0afe74986249, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!136 &1078927318
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -129124,6 +129127,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   rotateSpeed: 8
+--- !u!114 &1078927322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1078927315}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a3c948ecbddcc34cb7e3f3d3531c03f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightHouseRotation
+  rotateSpeed: 3.5
 --- !u!4 &1080001672 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 461530, guid: cd395b40de0957d4d9c85b8e623a07d1, type: 3}
