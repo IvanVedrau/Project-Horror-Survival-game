@@ -17,6 +17,8 @@ public class ConnectionMenu : MonoBehaviour
     {
         hostButton.onClick.AddListener(OnHostClicked);
         clientButton.onClick.AddListener(OnClientClicked);
+
+        NetworkManager.Singleton.OnClientDisconnectCallback += OnClientDisconnected;
     }
 
     private void OnHostClicked()
@@ -43,6 +45,30 @@ public class ConnectionMenu : MonoBehaviour
     {
         menuRoot.SetActive(false);
         menuCamera.gameObject.SetActive(false);
+    }
+
+    private void OnDestroy()
+    {
+        if (NetworkManager.Singleton != null)
+        {
+            NetworkManager.Singleton.OnClientDisconnectCallback -= OnClientDisconnected;
+        }
+    }
+
+    private void OnClientDisconnected(ulong clientId)
+    {
+        // The host gets this for every player who leaves, only a client goes back to the menu
+        if (NetworkManager.Singleton.IsServer) return;
+
+        ShowMenu();
+    }
+
+    private void ShowMenu()
+    {
+        menuRoot.SetActive(true);
+        menuCamera.gameObject.SetActive(true);
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
 
     private void ConfigureTransport(string address, bool asHost)
