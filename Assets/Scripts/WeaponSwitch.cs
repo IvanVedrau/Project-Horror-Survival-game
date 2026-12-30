@@ -26,6 +26,9 @@ public class WeaponSwitch : MonoBehaviour
     public AudioClip[] weaponSounds;
     private bool spraySoundOn = false;
     public GameObject sprayPanel;
+    public static bool emptyBottleThrow = false;
+    public static bool fireBottleThrow = false;
+
 
     private int currentWeaponID;
     // Start is called before the first frame update
@@ -144,6 +147,14 @@ public class WeaponSwitch : MonoBehaviour
                 transform.localPosition = new Vector3(0.02f, -0.193f, 0.66f);
                 break;
         }
+    }
+
+    public void BottleThrowEmpty(){
+        emptyBottleThrow = true;
+    }
+    public void BottleThrowFire()
+    {
+        fireBottleThrow = true;
     }
 
     IEnumerator WeaponReset()

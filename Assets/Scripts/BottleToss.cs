@@ -75,15 +75,13 @@ public class BottleToss : MonoBehaviour
             lineRenderer.positionCount = 0;
         
 
-        if (Input.GetMouseButtonDown(0))
+        if(WeaponSwitch.emptyBottleThrow == true)
         {
-            if (SaveScript.weaponID == 7) {
-                GameObject instantiateBottle = Instantiate(obj, tossDest.position, tossDest.rotation);
+            WeaponSwitch.emptyBottleThrow = false;
 
-                //throwing of a bottle 
-                instantiateBottle.GetComponentInChildren<Rigidbody>().linearVelocity = tossDest.transform.forward * throwPower;
-            }
-                
+            GameObject instantiateBottle = Instantiate(obj, tossDest.position, tossDest.rotation);
+
+            instantiateBottle.GetComponentInChildren<Rigidbody>().linearVelocity = tossDest.transform.forward * throwPower;
         }
     } 
 }
