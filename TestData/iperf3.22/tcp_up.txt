@@ -1,0 +1,29 @@
+Connecting to host 13.48.176.65, port 5201
+[  5] local 88.114.66.25 port 62582 connected to 13.48.176.65 port 5201
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.01   sec  13.6 MBytes   114 Mbits/sec                  
+[  5]   1.01-2.01   sec  12.9 MBytes   108 Mbits/sec                  
+[  5]   2.01-3.01   sec  11.5 MBytes  96.5 Mbits/sec                  
+[  5]   3.01-4.01   sec  11.9 MBytes  99.3 Mbits/sec                  
+[  5]   4.01-5.00   sec  12.5 MBytes   106 Mbits/sec                  
+[  5]   5.00-6.00   sec  11.8 MBytes  98.3 Mbits/sec                  
+[  5]   6.00-7.01   sec  12.0 MBytes   100 Mbits/sec                  
+[  5]   7.01-8.00   sec  12.5 MBytes   106 Mbits/sec                  
+[  5]   8.00-9.00   sec  12.2 MBytes   102 Mbits/sec                  
+[  5]   9.00-10.01  sec  11.6 MBytes  97.0 Mbits/sec                  
+[  5]  10.01-11.00  sec  12.2 MBytes   104 Mbits/sec                  
+[  5]  11.00-12.01  sec  12.8 MBytes   107 Mbits/sec                  
+[  5]  12.01-13.01  sec  12.1 MBytes   101 Mbits/sec                  
+[  5]  13.01-14.01  sec  11.5 MBytes  96.5 Mbits/sec                  
+[  5]  14.01-15.00  sec  12.5 MBytes   106 Mbits/sec                  
+[  5]  15.00-16.00  sec  12.9 MBytes   108 Mbits/sec                  
+[  5]  16.00-17.00  sec  11.6 MBytes  97.6 Mbits/sec                  
+[  5]  17.00-18.01  sec  12.0 MBytes   100 Mbits/sec                  
+[  5]  18.01-19.01  sec  12.2 MBytes   102 Mbits/sec                  
+[  5]  19.01-20.00  sec  12.2 MBytes   104 Mbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-20.00  sec   245 MBytes   103 Mbits/sec                  sender
+[  5]   0.00-20.01  sec   243 MBytes   102 Mbits/sec                  receiver
+
+iperf Done.
