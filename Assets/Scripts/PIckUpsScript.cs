@@ -52,13 +52,11 @@ public class PickUpsScript : MonoBehaviour
                 mainImage.sprite = weaponIcons[objID];
                 mainTitles.text = weaponTitles[objID];
 
-                    if(Input.GetKeyDown(KeyCode.E))
+                    if (Input.GetKeyDown(KeyCode.E))
                     {
-                        SaveScript.weaponAmts[objID]++;
                         audioPlayer.clip = pickupSounds[3];
                         audioPlayer.Play();
-                        SaveScript.change = true;
-                        Destroy(hit.transform.gameObject, 0.2f);
+                        hit.transform.gameObject.GetComponent<NetworkPickup>().TakeRpc();
                     }
             }
                 else if (hit.transform.gameObject.CompareTag("item"))
@@ -71,11 +69,9 @@ public class PickUpsScript : MonoBehaviour
 
                     if (Input.GetKeyDown(KeyCode.E))
                     {
-                        SaveScript.itemAmts[objID]++;
                         audioPlayer.clip = pickupSounds[3];
                         audioPlayer.Play();
-                        SaveScript.change = true;
-                        Destroy(hit.transform.gameObject, 0.2f);
+                        hit.transform.gameObject.GetComponent<NetworkPickup>().TakeRpc();
                     }
                 }
 
@@ -89,46 +85,34 @@ public class PickUpsScript : MonoBehaviour
 
                     if (Input.GetKeyDown(KeyCode.E))
                     {
-                        SaveScript.ammoAmts[objID]++;
                         audioPlayer.clip = pickupSounds[3];
                         audioPlayer.Play();
-                        SaveScript.change = true;
-                        Destroy(hit.transform.gameObject, 0.2f);
+                        hit.transform.gameObject.GetComponent<NetworkPickup>().TakeRpc();
                     }
                 }
 
                 else if (hit.transform.gameObject.CompareTag("door"))
-
                 {
-                    objID = (int)hit.transform.gameObject.GetComponent<DoorType>().chooseDoor;
-
-                    if (hit.transform.gameObject.GetComponent<DoorType>().locked == true)
-                    {
-                        hit.transform.gameObject.GetComponent<DoorType>().message = "Locked. You nee to use the " + hit.transform.gameObject.GetComponent<DoorType>().chooseDoor+ " key";
-                            
-                    }
+                    DoorType door = hit.transform.gameObject.GetComponent<DoorType>();
+                    objID = (int)door.chooseDoor;
 
                     doorMessageObj.SetActive(true);
-                    doorMessage.text = hit.transform.gameObject.GetComponent<DoorType>().message;
-                    if (Input.GetKeyDown(KeyCode.E) && hit.transform.gameObject.GetComponent<DoorType>().locked == false)
+                    if (door.locked)
+                        doorMessage.text = "Locked. You need the " + door.chooseDoor + " key";
+                    else
+                        doorMessage.text = door.message;
+
+                    if (Input.GetKeyDown(KeyCode.E) && !door.locked)
                     {
                         audioPlayer.clip = pickupSounds[objID];
                         audioPlayer.Play();
-                        if(hit.transform.gameObject.GetComponent<DoorType>().opened == false)
-                        {
-                            hit.transform.gameObject.GetComponent<DoorType>().message = "Press E to close the door";
-                            hit.transform.gameObject.GetComponent<DoorType>().opened = true;
-                            hit.transform.gameObject.GetComponent<Animator>().SetTrigger ("Open");
-                        }
-
-                        else if (hit.transform.gameObject.GetComponent<DoorType>().opened == true)
-                        {
-                            hit.transform.gameObject.GetComponent<DoorType>().message = "Press E to open the door";
-                            hit.transform.gameObject.GetComponent<DoorType>().opened = false;
-                            hit.transform.gameObject.GetComponent<Animator>().SetTrigger("Close");
-                        }
-                        audioPlayer.Play();
+                        door.RequestOpen(!door.opened);
                     }
+                }
+                else
+                {
+                    pickupPanel.SetActive(false);
+                    doorMessageObj.SetActive(false);
                 }
 
             }

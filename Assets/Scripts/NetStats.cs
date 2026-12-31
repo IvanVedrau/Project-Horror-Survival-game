@@ -10,7 +10,7 @@ public class NetStats : MonoBehaviour
     [SerializeField] private float sampleInterval = 1f;
 
     [SerializeField] private NetworkSimulator simulator;
-    private string condition = "none";
+    public static string condition = "none";
 
     private UnityTransport transport;
     private float nextSampleTime;
@@ -58,6 +58,8 @@ public class NetStats : MonoBehaviour
             simulator.TriggerLagSpike(TimeSpan.FromSeconds(3));
             condition = "lagspike";
         }
+
+        if (Input.GetKeyDown(KeyCode.F10)) DoorType.predict = !DoorType.predict;
     }
 
     private void SetPreset(INetworkSimulatorPreset preset, string label)
@@ -87,6 +89,7 @@ public class NetStats : MonoBehaviour
     {
         if (lastRtt < 0f) return;
         GUI.Label(new Rect(10, 40, 400, 25), $"[{condition}] RTT {rtt:0} ms   jitter {jitter:0.0} ms");
+        GUI.Label(new Rect(10, 65, 400, 25), $"Door prediction: {DoorType.predict}");
     }
 
     private void OnDestroy()

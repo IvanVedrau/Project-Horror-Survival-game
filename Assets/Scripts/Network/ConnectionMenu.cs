@@ -16,12 +16,13 @@ public class ConnectionMenu : MonoBehaviour
 
     [SerializeField] private Text statusText;
     private bool wasConnected;
+    public static bool leftByPlayer;
     private void Start()
     {
         hostButton.onClick.AddListener(OnHostClicked);
         clientButton.onClick.AddListener(OnClientClicked);
 
-        NetworkManager.Singleton.OnClientDisconnectCallback += OnClientDisconnected;
+        NetworkManager.Singleton.OnClientStopped += OnClientStopped;
         NetworkManager.Singleton.OnClientConnectedCallback += OnClientConnected;
     }
 
@@ -71,19 +72,20 @@ public class ConnectionMenu : MonoBehaviour
     {
         if (NetworkManager.Singleton != null)
         {
-            NetworkManager.Singleton.OnClientDisconnectCallback -= OnClientDisconnected;
+            NetworkManager.Singleton.OnClientStopped -= OnClientStopped;
             NetworkManager.Singleton.OnClientConnectedCallback -= OnClientConnected;
         }
     }
 
-    private void OnClientDisconnected(ulong clientId)
+    private void OnClientStopped(bool wasHost)
     {
-        // The host gets this for every player who leaves, only a client goes back to the menu
-        if (NetworkManager.Singleton.IsServer) return;
+        if (leftByPlayer)
+            statusText.text = "";
+        else
+            statusText.text = wasConnected ? "Connection lost" : "Could not connect";
 
-        statusText.text = wasConnected ? "Connection lost" : "Could not connect";
+        leftByPlayer = false;
         SetButtons(true);
-
         ShowMenu();
     }
 
